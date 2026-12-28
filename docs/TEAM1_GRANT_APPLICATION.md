@@ -2,7 +2,9 @@
 
 - **Program:** Avalanche Team1 Mini Grants (`https://www.team1.network/grants` | `https://build.avax.network/grants/team1-mini-grants`)
 - **Requested Funding:** `$7,500 USD`
-- **Applicant:** MeshFrontLab (Independent Open-Source Engineering Studio)
+- **Applicant:** MeshFrontLab / Meshfront Ltd (Lead Maintainer: `cy53rg`)
+- **Avalanche C-Chain Payout Wallet (EIP-55):** `0x0EAa4D0e6776d78DEB6569c05563F45F22c16Db5`
+- **Contact Email / X:** `genesissolomondwh@gmail.com` | `@o_optiq`
 - **Repository:** `https://github.com/cy53rg/avax-agent-rail`
 - **Live Browser Workbench:** `https://cy53rg.github.io/avax-agent-rail/`
 - **License:** MIT (100% Open Source Public Good)
