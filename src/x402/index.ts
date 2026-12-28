@@ -1,4 +1,5 @@
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { randomBytes } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { getAddress, isAddress, verifyTypedData, type Address, type Hex } from "viem";
 import { z } from "zod";
@@ -269,9 +270,25 @@ export class FileReplayStore implements ReplayStore {
     if (!existsSync(dir)) {
       mkdirSync(dir, { recursive: true });
     }
-    const tmpPath = `${this.filePath}.tmp.${process.pid}.${Date.now()}`;
-    writeFileSync(tmpPath, JSON.stringify(this.cache, null, 2), "utf8");
-    renameSync(tmpPath, this.filePath);
+    const tmpPath = `${this.filePath}.tmp.${process.pid}.${Date.now()}.${randomBytes(4).toString("hex")}`;
+    const payload = JSON.stringify(this.cache, null, 2);
+    writeFileSync(tmpPath, payload, { encoding: "utf8", mode: 0o600 });
+    try {
+      renameSync(tmpPath, this.filePath);
+    } catch (err) {
+      const code = (err as NodeJS.ErrnoException)?.code;
+      if (code === "EPERM" || code === "EACCES" || code === "EBUSY") {
+        writeFileSync(this.filePath, payload, { encoding: "utf8", mode: 0o600 });
+        if (existsSync(tmpPath)) {
+          unlinkSync(tmpPath);
+        }
+      } else {
+        if (existsSync(tmpPath)) {
+          try { unlinkSync(tmpPath); } catch {}
+        }
+        throw err;
+      }
+    }
   }
 
   has(key: string): boolean {
