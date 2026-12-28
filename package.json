@@ -1,0 +1,86 @@
+{
+  "name": "avax-agent-rail",
+  "version": "0.1.0",
+  "description": "TypeScript SDK, 8-tool MCP server, CLI, non-custodial Solidity policy guard, and browser workbench for autonomous AI agents on Avalanche C-Chain, Fuji, ICM/Teleporter, CCTP v2 Domain 1, and x402 USDC payments.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "avax-agent-rail": "./dist/cli/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./avax": {
+      "types": "./dist/avax/index.d.ts",
+      "import": "./dist/avax/index.js"
+    },
+    "./icm": {
+      "types": "./dist/icm/index.d.ts",
+      "import": "./dist/icm/index.js"
+    },
+    "./x402": {
+      "types": "./dist/x402/index.d.ts",
+      "import": "./dist/x402/index.js"
+    },
+    "./policy": {
+      "types": "./dist/policy/index.d.ts",
+      "import": "./dist/policy/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "contracts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev:mcp": "tsx src/mcp/server.ts",
+    "dev:cli": "tsx src/cli/index.ts",
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\""
+  },
+  "keywords": [
+    "avalanche",
+    "avax",
+    "c-chain",
+    "fuji",
+    "icm",
+    "teleporter",
+    "cctp",
+    "cctp-v2",
+    "usdc",
+    "x402",
+    "eip-3009",
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "solidity"
+  ],
+  "author": "MeshFrontLab",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cy53rg/avax-agent-rail.git"
+  },
+  "homepage": "https://cy53rg.github.io/avax-agent-rail/",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "viem": "^2.29.2",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.4"
+  }
+}
