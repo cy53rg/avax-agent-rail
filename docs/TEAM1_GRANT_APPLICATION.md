@@ -13,11 +13,12 @@
 
 ## 1. Executive Summary
 
-`avax-agent-rail` is a production-ready, MIT-licensed developer toolkit that gives autonomous AI agents and Avalanche builders deterministic safety, payment, and cross-L1 messaging rails across **Avalanche C-Chain (43114)**, **Fuji Testnet (43113)**, **Avalanche Interchain Messaging (ICM / Teleporter)**, **Circle CCTP v2 Domain 1**, and **x402 USDC EIP-3009 nanopayments**.
+`avax-agent-rail` is a post-quantum hardened, production-ready, MIT-licensed developer toolkit that gives autonomous AI agents and Avalanche builders deterministic safety, payment, post-quantum cryptographic agility, and cross-L1 messaging rails across **Avalanche C-Chain (43114)**, **Fuji Testnet (43113)**, **Avalanche Interchain Messaging (ICM / Teleporter)**, **Circle CCTP v2 Domain 1**, and **x402 USDC EIP-3009 nanopayments**.
 
-Rather than pitching a concept slide deck, MeshFrontLab has already shipped v0.1.0 with:
-- A strict TypeScript SDK (`src/avax`, `src/icm`, `src/x402`, `src/policy`)
-- An 8-tool Model Context Protocol (MCP) stdio server tested end-to-end over `InMemoryTransport`
+Rather than pitching a concept slide deck, MeshFrontLab has already shipped with:
+- A strict TypeScript SDK (`src/avax`, `src/icm`, `src/x402`, `src/policy`, `src/pq`)
+- A 9-tool Model Context Protocol (MCP) stdio server (including `avax_pq_readiness`) tested end-to-end over `InMemoryTransport`
+- A Post-Quantum Security Layer (`src/pq/index.ts`, `cbom.json`): native NIST FIPS 203 (`X25519+ML-KEM-768` + `AES-256-GCM`) HNDL-resistant encryption, hybrid NIST FIPS 204 (`Ed25519+ML-DSA-65`) + zero-dependency `WOTS+-SHA256` receipt co-signing with 32-byte `SHA3-256` `pqCommitment` anchors, deterministic EVM/C-Chain quantum-readiness scoring (`PASS / WARN / FAIL`), and CI tamper/downgrade/budget tests
 - A live CLI verified against Avalanche C-Chain Mainnet and Fuji Testnet public RPCs
 - A non-custodial Solidity `^0.8.28` spend and ICM destination `BlockchainID` policy guard (`contracts/AvaxAgentGuard.sol`)
 - A zero-install static browser workbench deployed on GitHub Pages for live RPC and ICM inspection
@@ -43,7 +44,8 @@ AI agents transacting with USDC and calling smart contracts across Avalanche C-C
 | ICM / Teleporter Planner | `src/icm/index.ts` | Validates 32-byte BlockchainID, gas limits, fee token, allowlists, and ABI-encodes `sendCrossChainMessage` |
 | x402 USDC EIP-3009 Rail | `src/x402/index.ts` | Hardened untrusted header parser, real `viem` EIP-712 verification, `FileReplayStore`, `withAvaxX402` wrapper |
 | Non-Custodial Guard Contract | `contracts/AvaxAgentGuard.sol` | Solidity `^0.8.28`, per-tx cap, 24h rolling cap, L1 allowlist, unique `paymentRef` |
-| 8-Tool MCP Server + CLI | `src/mcp/server.ts`, `src/cli/index.ts` | End-to-end Vitest suite over real `InMemoryTransport` |
+| 9-Tool MCP Server + CLI | `src/mcp/server.ts`, `src/cli/index.ts` | End-to-end Vitest suite over real `InMemoryTransport` (including `avax_pq_readiness`) |
+| Post-Quantum Security & CBOM | `src/pq/index.ts`, `cbom.json` | NIST FIPS 203/204 `ML-KEM-768` / `ML-DSA-65` + `WOTS+-SHA256` + CycloneDX 1.6 `cbom.json` with CI tamper, downgrade, and payload-budget tests |
 | Live Browser Workbench | `https://cy53rg.github.io/avax-agent-rail/` | GitHub Pages static app executing live browser JSON-RPC probes |
 
 ---
