@@ -22,7 +22,7 @@ function parseToolText(result: { content: Array<{ type: string; text?: string }>
 }
 
 describe("avax-agent-rail MCP server E2E (InMemoryTransport)", () => {
-  it("lists and executes all 8 Avalanche MCP tools end-to-end", async () => {
+  it("lists and executes all 9 Avalanche MCP tools end-to-end", async () => {
     const mockRpc: RpcRequestFn = async (_url, method, params = []) => {
       if (method === "eth_chainId") return "0xa86a";
       if (method === "eth_blockNumber") return "0x3b9aca0";
@@ -66,6 +66,7 @@ describe("avax-agent-rail MCP server E2E (InMemoryTransport)", () => {
     expect(toolNames).toEqual([
       "avax_evaluate_policy",
       "avax_plan_icm_message",
+      "avax_pq_readiness",
       "avax_preflight_contract",
       "avax_preflight_network",
       "avax_preflight_teleporter",
@@ -240,6 +241,21 @@ describe("avax-agent-rail MCP server E2E (InMemoryTransport)", () => {
     );
     expect(policyRes.decision).toBe("ALLOW");
     expect(policyRes.allowed).toBe(true);
+
+    // 9. avax_pq_readiness
+    const pqRes = parseToolText(
+      (await client.callTool({
+        name: "avax_pq_readiness",
+        arguments: {
+          isSmartAccount: true,
+          hasHybridReceipts: true,
+          hasCbom: true,
+          tlsHybridKex: true
+        }
+      })) as { content: Array<{ type: string; text?: string }> }
+    );
+    expect(pqRes.chain).toBe("avalanche-mainnet");
+    expect(pqRes.pqReadiness).toBe("PASS");
 
     await client.close();
     await server.close();

@@ -28,11 +28,16 @@
     "./policy": {
       "types": "./dist/policy/index.d.ts",
       "import": "./dist/policy/index.js"
+    },
+    "./pq": {
+      "types": "./dist/pq/index.d.ts",
+      "import": "./dist/pq/index.js"
     }
   },
   "files": [
     "dist",
     "contracts",
+    "cbom.json",
     "README.md",
     "LICENSE"
   ],

@@ -12,6 +12,7 @@ import {
 } from "../avax/preflight.js";
 import { planTeleporterMessage } from "../icm/index.js";
 import { evaluateAgentPolicy } from "../policy/index.js";
+import { evaluatePqReadiness } from "../pq/index.js";
 import {
   FileReplayStore,
   MemoryReplayStore,
@@ -269,6 +270,26 @@ export function createAvaxMcpServer(options: CreateAvaxMcpServerOptions = {}): M
     async (args) => {
       const evaluation = evaluateAgentPolicy(args);
       return asJsonText(evaluation);
+    }
+  );
+
+  server.tool(
+    "avax_pq_readiness",
+    "Evaluate post-quantum readiness for an Avalanche C-Chain account, ICM/Teleporter flow, or x402 integration and return a deterministic PASS/WARN/FAIL score, findings, and migration guidance.",
+    {
+      address: z.string().optional(),
+      chain: z.string().default("avalanche-mainnet"),
+      outboundTxCount: z.number().int().nonnegative().default(0),
+      isSmartAccount: z.boolean().default(false),
+      staticUpgradeAdmin: z.boolean().default(false),
+      hardcodedEcrecoverOrBn254: z.boolean().default(false),
+      hasHybridReceipts: z.boolean().default(false),
+      hasCbom: z.boolean().default(false),
+      tlsHybridKex: z.boolean().default(false)
+    },
+    async (args) => {
+      const result = evaluatePqReadiness({ ...args, chain: args.chain ?? "avalanche-mainnet" });
+      return asJsonText(result);
     }
   );
 
